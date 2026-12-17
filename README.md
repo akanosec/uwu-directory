@@ -22,3 +22,20 @@ All buttons are in `index.html`, inside `<nav class="button-stack">`. Each one i
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
+
+## Image metadata
+
+All images must be free of EXIF, XMP and other metadata before they're committed. Run:
+
+```sh
+python3 tools/strip-metadata.py images/*.png          # strip in place
+python3 tools/strip-metadata.py --check images/*.png  # verify; exits 1 if anything remains
+```
+
+Note: macOS `sips` adds an EXIF chunk whenever it resizes an image, so run the script after any resize.
+
+## Link previews
+
+- `images/og-image.png` (1200×630) is the Open Graph image used by Discord, iMessage, Slack, etc.
+- `images/twitter-card.png` is the X `summary_large_image` card.
+- When replacing either one, bump the `?v=` number in its `<meta>` URL so platforms fetch the new file.
